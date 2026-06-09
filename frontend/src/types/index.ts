@@ -25,3 +25,19 @@ export interface Preset {
   name: string
   params: Partial<SimulationParams>
 }
+
+export interface ExperimentSnapshot {
+  totalEnergy: number
+  fps: number
+  timestamp: number
+}
+
+export interface ExperimentRecord {
+  id: string
+  name: string
+  notes: string
+  params: SimulationParams
+  snapshot: ExperimentSnapshot
+  createdAt: number
+  updatedAt: number
+}

@@ -4,6 +4,7 @@ import { OrbitControls, Stars } from '@react-three/drei'
 import ParticleSystem from './components/ParticleSystem'
 import ControlPanel from './components/ControlPanel'
 import StatsOverlay from './components/StatsOverlay'
+import ExperimentBook from './components/ExperimentBook'
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         <StatsOverlay />
       </div>
       <ControlPanel />
+      <ExperimentBook />
     </div>
   )
 }

@@ -18,9 +18,38 @@ const PRESETS = [
 export default function ControlPanel() {
   const store = useSimStore()
 
+  const quickSave = () => {
+    store.saveExperiment('', '')
+  }
+
   return (
     <div className="w-80 bg-gray-900 border-l border-gray-700 p-4 overflow-y-auto flex flex-col gap-4">
       <h2 className="text-lg font-bold text-white">粒子物理模拟器</h2>
+
+      {/* Experiment Book Entry */}
+      <div className="bg-gradient-to-br from-indigo-900/50 to-purple-900/50 border border-indigo-700/50 rounded-lg p-3">
+        <label className="text-xs text-indigo-300 block mb-2 font-medium">📒 实验记录册</label>
+        <div className="flex gap-2">
+          <button
+            onClick={quickSave}
+            className="flex-1 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs rounded font-medium"
+            title="快速保存当前参数和快照"
+          >
+            ⚡ 快速保存
+          </button>
+          <button
+            onClick={() => store.setExperimentBookOpen(true)}
+            className="flex-1 py-1.5 bg-purple-600 hover:bg-purple-500 text-white text-xs rounded font-medium"
+          >
+            📚 打开记录册
+            {store.experiments.length > 0 && (
+              <span className="ml-1 px-1.5 bg-white/20 rounded-full text-[10px]">
+                {store.experiments.length}
+              </span>
+            )}
+          </button>
+        </div>
+      </div>
 
       {/* Mode */}
       <div>
